@@ -1,9 +1,9 @@
 not done right now. wip
 
 
-# bullshittery.github.io
+# skidcorp.github.io
 
-[Astro](https://astro.build) site, deployed to <https://bullshittery.github.io> by
+[Astro](https://astro.build) site, deployed to <https://skidcorp.github.io> by
 GitHub Actions on every push to `main` (see `.github/workflows/deploy.yml`).
 
 The home page lists the org's public repositories. The list is fetched from the GitHub

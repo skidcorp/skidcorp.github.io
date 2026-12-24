@@ -1,4 +1,4 @@
-export const ORG = 'bullshittery';
+export const ORG = 'skidcorp';
 export const ORG_URL = `https://github.com/${ORG}`;
 
 export interface Repo {
