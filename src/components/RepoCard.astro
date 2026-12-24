@@ -1,0 +1,49 @@
+---
+import type { Repo } from '../lib/github';
+
+interface Props {
+	repo: Repo;
+}
+
+const { repo } = Astro.props;
+const updated = new Date(repo.pushed_at);
+const updatedLabel = updated.toLocaleDateString('en-GB', {
+	day: 'numeric',
+	month: 'short',
+	year: 'numeric',
+	timeZone: 'UTC',
+});
+
+// Skip empty or non-web homepages, and the link back to this very page.
+const homepage =
+	repo.homepage && /^https?:\/\//.test(repo.homepage) && new URL(repo.homepage).href !== Astro.site?.href
+		? repo.homepage
+		: null;
+const badge = 'rounded-sm bg-secondary px-2 py-0.5 text-secondary-foreground';
+---
+
+<li class="relative flex flex-col gap-2 rounded-xl border bg-card p-5 text-card-foreground transition-colors duration-150 hover:bg-accent">
+	<h2 class="text-base font-medium wrap-anywhere">
+		{/* The link's ::after covers the card, so all of it is clickable. */}
+		<a
+			href={repo.html_url}
+			class="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring"
+			>{repo.name}</a
+		>
+	</h2>
+	{repo.description?.trim() && <p class="text-sm/[22px] wrap-anywhere text-muted-foreground">{repo.description}</p>}
+	<div class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-2 text-xs font-medium text-muted-foreground">
+		{repo.language && <span class={badge}>{repo.language}</span>}
+		{repo.fork && <span class={badge}>Fork</span>}
+		{repo.archived && <span class={badge}>Archived</span>}
+		{repo.stargazers_count > 0 && (
+			<span>{repo.stargazers_count.toLocaleString('en')} {repo.stargazers_count === 1 ? 'star' : 'stars'}</span>
+		)}
+		<span>Updated <time datetime={repo.pushed_at}>{updatedLabel}</time></span>
+		{homepage && (
+			<a href={homepage} aria-label={`${repo.name} website`} class="relative z-1 -my-3.5 ml-auto rounded-sm py-3.5 text-primary hover:underline">
+				Website
+			</a>
+		)}
+	</div>
+</li>
