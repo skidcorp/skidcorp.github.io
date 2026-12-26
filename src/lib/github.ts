@@ -1,5 +1,7 @@
 export const ORG = 'skidcorp';
 export const ORG_URL = `https://github.com/${ORG}`;
+/** The repo shown large at the top of the home page. */
+export const FEATURED = 'ChuUtils';
 
 export interface Repo {
 	id: number;

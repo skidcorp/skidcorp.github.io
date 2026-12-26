@@ -11,8 +11,10 @@ The home page lists the org's public repositories. Each one links to its own pag
 API at build time and refreshed by a daily rebuild; to refresh it sooner, run the
 workflow manually from the Actions tab.
 
-The design follows [`Glass.md`](Glass.md). Its theme lives in `src/styles/global.css`;
-change `--hue` there to change the accent color.
+The design follows [`Glass.md`](Glass.md). Its theme lives in `src/styles/global.css`
+and is monochrome: every color there has zero chroma.
+
+The mod featured at the top of the home page is `FEATURED` in `src/lib/github.ts`.
 
 ## Commands
 

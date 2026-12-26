@@ -1,9 +1,12 @@
 ---
+import FeaturedRepo from '../components/FeaturedRepo.astro';
 import RepoCard from '../components/RepoCard.astro';
 import Layout from '../layouts/Layout.astro';
-import { getRepos, ORG, ORG_URL } from '../lib/github';
+import { FEATURED, getRepos, ORG, ORG_URL } from '../lib/github';
 
 const repos = await getRepos();
+const featured = repos.find((repo) => repo.name === FEATURED);
+const others = repos.filter((repo) => repo !== featured);
 const description = `Public repositories from ${ORG} on GitHub.`;
 ---
 
@@ -15,16 +18,18 @@ const description = `Public repositories from ${ORG} on GitHub.`;
 		</div>
 		<a
 			href={ORG_URL}
-			class="inline-flex h-11 items-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90 md:h-10"
+			class="inline-flex h-11 items-center rounded-full border bg-card px-4 text-sm font-medium text-card-foreground transition-colors duration-150 hover:bg-accent md:h-10"
 		>
 			View on GitHub
 		</a>
 	</div>
 
+	{featured && <FeaturedRepo repo={featured} />}
+
 	{
 		repos.length > 0 ? (
 			<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-				{repos.map((repo) => (
+				{others.map((repo) => (
 					<RepoCard repo={repo} />
 				))}
 			</ul>
