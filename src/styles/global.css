@@ -128,6 +128,37 @@
   box-shadow: var(--glass-shadow);
 }
 
+/* README HTML from GitHub, which can't carry utility classes. */
+@layer components {
+  .readme {
+    overflow-wrap: anywhere;
+
+    > :first-child, article > :first-child { margin-top: 0; }
+    :is(p, ul, ol, pre, table, blockquote, details, .markdown-alert) { margin-block: 12px; }
+    :is(h2, h3, h4, h5, h6) { margin-block: 24px 8px; font-weight: 600; }
+    article > .markdown-heading:first-child > * { margin-top: 0; }
+    h2 { font-size: 20px; line-height: 28px; }
+    :is(h3, h4, h5, h6) { font-size: 16px; line-height: 24px; }
+    [id] { scroll-margin-top: 88px; }
+    a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+    ul { list-style: disc; padding-left: 20px; }
+    ol { list-style: decimal; padding-left: 20px; }
+    li > :is(ul, ol) { margin-block: 4px; }
+    img { display: inline-block; max-width: 100%; }
+    :is(code, pre) { border-radius: var(--radius-sm); background: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+    code { padding: 2px 4px; }
+    pre { overflow-x: auto; padding: 12px; overflow-wrap: normal; }
+    pre code { padding: 0; }
+    table { display: block; overflow-x: auto; overflow-wrap: normal; }
+    :is(th, td) { border: 1px solid var(--border); padding: 6px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--muted); font-weight: 500; }
+    :is(blockquote, .markdown-alert) { border-left: 3px solid var(--border); padding-left: 12px; color: var(--muted-foreground); }
+    .markdown-alert-title { font-weight: 500; color: var(--foreground); }
+    .markdown-alert-title svg { display: inline; margin-right: 8px; fill: currentColor; vertical-align: text-bottom; }
+    hr { margin-block: 24px; }
+  }
+}
+
 @media (max-width: 767px) {
   :root {
     --glass-blur: blur(12px) saturate(140%);
